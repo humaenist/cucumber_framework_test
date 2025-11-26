@@ -1,0 +1,51 @@
+package uiTests.steps;
+
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import org.openqa.selenium.chrome.ChromeDriver;
+import uiTests.pages.PageManager;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
+
+public class Hooks {
+
+    private final TestContext context;
+
+    public Hooks(TestContext context) {
+        this.context = context;
+    }
+
+    @Before
+    public void before() {
+        this.loadConfigFile();
+        context.driver = new ChromeDriver();
+        context.pm = new PageManager(context);
+        ;
+    }
+
+    @After
+    public void after() {
+
+    }
+
+
+    private void loadConfigFile() {
+        Properties configProperties = new Properties();
+        try {
+            // Try loading from classpath first (works in all environments)
+            InputStream input = getClass().getClassLoader().getResourceAsStream("uiTests/configs/courseConfig.properties");
+            if (input == null) {
+                // Fallback to file system path
+                input = new FileInputStream("src/test/java/uiTests/configs/courseConfig.properties");
+            }
+            configProperties.load(input);
+            input.close();
+        } catch (IOException ex) {
+            throw new Error("Config file not loaded: " + ex.getMessage());
+        }
+        context.configProperties = configProperties;
+    }
+}
