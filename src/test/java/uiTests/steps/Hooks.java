@@ -5,6 +5,7 @@ import io.cucumber.java.Before;
 import org.openqa.selenium.chrome.ChromeDriver;
 import uiTests.pages.PageManager;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -28,7 +29,8 @@ public class Hooks {
 
     @After
     public void after() {
-
+        waitBeforeClosing_ForLecturerDemoOnly();
+        context.driver.quit();
     }
 
 
@@ -47,5 +49,24 @@ public class Hooks {
             throw new Error("Config file not loaded: " + ex.getMessage());
         }
         context.configProperties = configProperties;
+    }
+
+    private void waitBeforeClosing_ForLecturerDemoOnly() {
+        if (IsOnLecturerPc()) {
+            try {
+                Thread.sleep(5000);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    private boolean IsOnLecturerPc() {
+        boolean inLecturerPc = false;
+        File file = new File(System.getProperty("user.dir") + File.separator + "runInLecturerPc.txt");
+        if (file.exists()) {
+            inLecturerPc = true;
+        }
+        return inLecturerPc;
     }
 }
