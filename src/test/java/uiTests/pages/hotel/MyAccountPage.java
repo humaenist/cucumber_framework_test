@@ -1,0 +1,25 @@
+package uiTests.pages.hotel;
+
+import org.junit.jupiter.api.Assertions;
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import uiTests.pages.BasePage;
+import uiTests.steps.TestContext;
+
+public class MyAccountPage extends BasePage {
+    public MyAccountPage(TestContext context) {
+        super(context);
+    }
+
+    private final By alertMessageLocator = By.xpath("//p[contains(.,'Your account has been created.')]");
+
+    // ******************  Methods section
+
+    public void validateAccountCreation(){
+        try {
+            wait.until(ExpectedConditions.visibilityOfElementLocated(alertMessageLocator));
+        } catch (Exception e) {
+            Assertions.fail("User has not been created.");
+        }
+    }
+}

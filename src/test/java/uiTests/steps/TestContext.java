@@ -12,4 +12,5 @@ public class TestContext {
     public PageManager pm;
 
     public String email;
+    public String password;
 }
