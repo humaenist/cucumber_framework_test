@@ -15,6 +15,8 @@ public class HotelAuthPage extends BasePage {
         super(context);
     }
 
+    // ******************  Methods section
+
     public void createAccount() {
         context.email = "test" + this.getRandomNumber() + "@cl.cz";
         this.sendKeysToWebElement(emailInputLocator, context.email);
