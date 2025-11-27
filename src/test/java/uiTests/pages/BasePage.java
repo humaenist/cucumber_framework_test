@@ -7,6 +7,7 @@ import uiTests.steps.TestContext;
 
 import java.io.File;
 import java.util.List;
+import java.util.Random;
 
 public class BasePage {
 
@@ -55,4 +56,11 @@ public class BasePage {
             throw new Error("Finding elements failed ...");
         }
     }
+
+    public int getRandomNumber() {
+        Random rand = new Random();
+        int r = rand.nextInt(1000000);
+        return r;
+    }
+
 }
