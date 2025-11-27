@@ -10,4 +10,6 @@ public class TestContext {
     public WebDriver driver;
     public Properties configProperties;
     public PageManager pm;
+
+    public String email;
 }
