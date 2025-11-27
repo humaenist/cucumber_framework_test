@@ -1,9 +1,12 @@
 package uiTests.pages;
 
-import org.openqa.selenium.Point;
-import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import uiTests.steps.TestContext;
+
+import java.io.File;
+import java.util.List;
 
 public class BasePage {
 
@@ -18,12 +21,38 @@ public class BasePage {
     }
 
 
-    public void showOnSecondScreen() {
-        if (context.configProperties.getProperty("showOnSecondScreen").equals("true")) {
-            Point point = new Point(-2000, 0);
-            driver.manage().window().setPosition(point);
+    protected void clickWebElement(By locator) {
+        try {
+            WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
+            element.click();
+        } catch (WebDriverException e) {
+            throw new Error("Element click failed ...");
         }
     }
 
+    protected void sendKeysToWebElement(By locator, String text) {
+        try {
+            WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
+            element.clear();
+            element.sendKeys(text);
+        } catch (WebDriverException e) {
+            throw new Error("SendKeys to element failed ...");
+        }
+    }
 
+    protected WebElement findElement(By locator) {
+        try {
+            return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+        } catch (WebDriverException e) {
+            throw new Error("Finding element failed ...");
+        }
+    }
+
+    protected List<WebElement> findElements(By locator) {
+        try {
+            return wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(locator));
+        } catch (WebDriverException e) {
+            throw new Error("Finding elements failed ...");
+        }
+    }
 }
