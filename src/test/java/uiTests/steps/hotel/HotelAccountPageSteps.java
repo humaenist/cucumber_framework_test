@@ -23,6 +23,13 @@ public class HotelAccountPageSteps {
             context.pm.getHotelAccountPage().fillFirstAndLastNameAndPassword();
         }
 
+    @When("The user fills in first name {string} and surname {string} with password {string}")
+    public void theUserFillsFirstNameAndSurnameWithPassword(String firstName, String surname, String password) {
+        context.pm.getHotelAccountPage().fillFirstAndLastNameAndPassword(firstName, surname, password);
+    }
+
+
+
         @When("The user press register")
         public void theUserPressRegister() {
             context.pm.getHotelAccountPage().clickRegister();

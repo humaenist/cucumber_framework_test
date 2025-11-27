@@ -23,7 +23,16 @@ public class HotelAccountPage extends BasePage {
         this.sendKeysToWebElement(passwordLocator, context.password);
     }
 
-    public void clickRegister(){
+
+    public void fillFirstAndLastNameAndPassword(String firstName, String lastName, String password) {
+        this.sendKeysToWebElement(firstNameLocator, firstName);
+        this.sendKeysToWebElement(lastNameLocator, lastName);
+        context.password = password;
+        this.sendKeysToWebElement(passwordLocator, context.password);
+    }
+
+
+    public void clickRegister() {
         this.clickWebElement(registerButtonLocator);
     }
 }
