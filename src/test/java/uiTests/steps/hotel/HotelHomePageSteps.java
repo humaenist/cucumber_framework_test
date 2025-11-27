@@ -1,6 +1,7 @@
 package uiTests.steps.hotel;
 
 import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
 import uiTests.steps.TestContext;
 
 public class HotelHomePageSteps {
@@ -21,10 +22,12 @@ public class HotelHomePageSteps {
 
     // ***************** When steps ***************** //
 
-
+    @When("The user clicks Sign in button")
+    public void theUserClicksSignInButton() {
+        context.pm.getHotelHomePage().clickSignInLink();
+    }
 
     // ***************** Then steps ***************** //
-
 
 
 }

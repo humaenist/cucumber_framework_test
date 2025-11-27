@@ -2,7 +2,9 @@ package uiTests.steps;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
+import org.openqa.selenium.Point;
 import org.openqa.selenium.chrome.ChromeDriver;
+import uiTests.pages.BasePage;
 import uiTests.pages.PageManager;
 
 import java.io.File;
@@ -15,6 +17,8 @@ public class Hooks {
 
     private final TestContext context;
 
+    private BasePage bp;
+
     public Hooks(TestContext context) {
         this.context = context;
     }
@@ -25,6 +29,9 @@ public class Hooks {
         context.driver = new ChromeDriver();
         context.pm = new PageManager(context);
         ;
+        openOnSecondScreen_ForLecturerDemoOnly();
+
+
     }
 
     @After
@@ -33,6 +40,7 @@ public class Hooks {
         context.driver.quit();
     }
 
+// ******************  Helper methods  *****************
 
     private void loadConfigFile() {
         Properties configProperties = new Properties();
@@ -51,6 +59,13 @@ public class Hooks {
         context.configProperties = configProperties;
     }
 
+
+    private void openOnSecondScreen_ForLecturerDemoOnly() {
+        if (context.configProperties.getProperty("showOnSecondScreen").equals("true") || IsOnLecturerPc()) {
+            Point point = new Point(-1900, 0);
+            context.driver.manage().window().setPosition(point);
+        }
+    }
     private void waitBeforeClosing_ForLecturerDemoOnly() {
         if (IsOnLecturerPc()) {
             try {
@@ -69,4 +84,5 @@ public class Hooks {
         }
         return inLecturerPc;
     }
+
 }
