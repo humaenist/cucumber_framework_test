@@ -12,6 +12,9 @@ public class HotelHomePage extends BasePage {
     private final By hotelLocationLocator = By.id("hotel_location");
     private final By hotelNameLocator = By.cssSelector("i.icon-angle-down");
     private final By hotelNameSelectionLocator = By.cssSelector("li.hotel_name");
+    private final By hotelNameSelectionLocator(String hotelName){
+        return By.xpath("//li[contains(@class,'hotel_name') and text()='" + hotelName + "']");
+    }
 
 
     public HotelHomePage(TestContext context) {
@@ -29,7 +32,9 @@ public class HotelHomePage extends BasePage {
     public void enterHotelLocationAndHotelName (String hotelLocation, String hotelName){
         sendKeysToWebElement(hotelLocationLocator, hotelLocation);
         clickWebElement(hotelNameLocator);
-        clickWebElement(hotelNameSelectionLocator);
+        //clickWebElement(hotelNameSelectionLocator);
+        clickWebElement(hotelNameSelectionLocator(hotelName));
+
 
     }
 
