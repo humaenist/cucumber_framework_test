@@ -8,10 +8,10 @@
       And The user went to main hotel page
     When The user enters hotel location "Krakow" and hotel name "The Hotel Prime"
      And The user enters checkIn and checkOut dates
-    And The user clicks search for hotel
-    #Then The user should see found hotel offers
+     And The user clicks search for hotel
+    Then The user should see found hotel offers
 
-  @regression
+
   Scenario: Existing user books the selected hotel
     Given The user loaded the hotel main page
       And The user clicked Sign in button

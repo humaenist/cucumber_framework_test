@@ -1,9 +1,6 @@
 package uiTests.pages;
 
-import uiTests.pages.hotel.HotelAccountPage;
-import uiTests.pages.hotel.HotelAuthPage;
-import uiTests.pages.hotel.HotelHomePage;
-import uiTests.pages.hotel.MyAccountPage;
+import uiTests.pages.hotel.*;
 import uiTests.steps.TestContext;
 
 public class PageManager {
@@ -14,6 +11,7 @@ public class PageManager {
     private HotelAuthPage hotelAuthPage;
     private HotelAccountPage hotelAccountPage;
     private MyAccountPage myAccountPage;
+    private HotelResultsPage hotelResultsPage;
 
     public PageManager(TestContext context) {
         this.context = context;
@@ -35,5 +33,8 @@ public class PageManager {
         return (myAccountPage == null) ? myAccountPage = new MyAccountPage(context) : myAccountPage;
     }
 
+    public HotelResultsPage getHotelResultsPage() {
+        return (hotelResultsPage == null) ? hotelResultsPage = new HotelResultsPage(context) : hotelResultsPage;
+    }
 
 }

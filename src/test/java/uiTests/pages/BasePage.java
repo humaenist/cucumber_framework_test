@@ -1,11 +1,16 @@
 package uiTests.pages;
 
+import org.apache.maven.surefire.shared.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import uiTests.steps.TestContext;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.StandardCopyOption;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.List;
 import java.util.Random;
 
@@ -62,5 +67,22 @@ public class BasePage {
         int r = rand.nextInt(1000000);
         return r;
     }
+
+    public void takeScreenshot() {
+        String screenshotDir = System.getProperty("user.dir") + File.separator + "screenshots";
+        File directory = new File(screenshotDir);
+        if (!directory.exists()) {
+            directory.mkdir();
+        }
+        String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(Calendar.getInstance().getTime());
+        File scrFile = ((TakesScreenshot) context.driver).getScreenshotAs(OutputType.FILE);
+        // System.out.println(System.getProperty("user.dir") + File.separator + "screenshots" + File.separator + "screenshot_" + timeStamp + ".png");
+        try {
+            FileUtils.copyFile(scrFile, new File(screenshotDir + File.separator + "screenshot_" + timeStamp + ".png"), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
 
 }

@@ -2,7 +2,11 @@ package uiTests.steps;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
+import io.cucumber.java.Scenario;
+import org.apache.maven.surefire.shared.io.FileUtils;
+import org.openqa.selenium.OutputType;
 import org.openqa.selenium.Point;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.chrome.ChromeDriver;
 import uiTests.pages.BasePage;
 import uiTests.pages.PageManager;
@@ -11,6 +15,9 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.StandardCopyOption;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Properties;
 
 public class Hooks {
@@ -35,7 +42,11 @@ public class Hooks {
     }
 
     @After
-    public void after() {
+    public void after(Scenario scenario) {
+        bp = new BasePage(context);
+        if (scenario.isFailed()) {
+            bp.takeScreenshot();
+        }
         waitBeforeClosing_ForLecturerDemoOnly();
         context.driver.quit();
     }
@@ -84,5 +95,4 @@ public class Hooks {
         }
         return inLecturerPc;
     }
-
 }
