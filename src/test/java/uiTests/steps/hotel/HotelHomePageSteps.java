@@ -1,5 +1,6 @@
 package uiTests.steps.hotel;
 
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import uiTests.steps.TestContext;
@@ -15,9 +16,16 @@ public class HotelHomePageSteps {
 
     // ***************** Given steps ***************** //
 
+    @Given("The user went to main hotel page")
+    public void theUserWentToMainHotelPage() {
+        //context.pm.getHotelHomePage().loadHomePage();
+        this.theUserLoadedTheHotelMainPage();
+    }
+
     @Given("The user loaded the hotel main page")
     public void theUserLoadedTheHotelMainPage() {
         context.pm.getHotelHomePage().loadHomePage();
+
     }
 
     @Given("The user clicked Sign in button")
@@ -28,12 +36,18 @@ public class HotelHomePageSteps {
 
     // ***************** When steps ***************** //
 
+    @When ("The user enters hotel location {string} and hotel name {string}")
+    public void theUserEntersHotelLocation(String hotelLocation, String hotelName) {
+        context.pm.getHotelHomePage().enterHotelLocationAndHotelName(hotelLocation, hotelName);
+    }
+
     @When("The user clicks Sign in button")
     public void theUserClicksSignInButton() {
         context.pm.getHotelHomePage().clickSignInLink();
     }
 
     // ***************** Then steps ***************** //
+
 
 
 }

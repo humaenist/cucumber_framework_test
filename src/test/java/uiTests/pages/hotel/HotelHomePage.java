@@ -9,6 +9,9 @@ public class HotelHomePage extends BasePage {
 
     private final By singInLinkLocator = By.cssSelector("a.user_login");
     // private final By singInLinkLocator = By.xpath("//span[text()='Sign in']");
+    private final By hotelLocationLocator = By.id("hotel_location");
+    private final By hotelNameLocator = By.cssSelector("i.icon-angle-down");
+    private final By hotelNameSelectionLocator = By.cssSelector("li.hotel_name");
 
 
     public HotelHomePage(TestContext context) {
@@ -22,6 +25,14 @@ public class HotelHomePage extends BasePage {
         driver.manage().window().maximize();
         driver.get(context.configProperties.getProperty("hotelUrl"));
     }
+
+    public void enterHotelLocationAndHotelName (String hotelLocation, String hotelName){
+        sendKeysToWebElement(hotelLocationLocator, hotelLocation);
+        clickWebElement(hotelNameLocator);
+        clickWebElement(hotelNameSelectionLocator);
+
+    }
+
 
     public void clickSignInLink() {
         this.clickWebElement(singInLinkLocator);
