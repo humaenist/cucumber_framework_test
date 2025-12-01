@@ -4,6 +4,10 @@ import org.openqa.selenium.By;
 import uiTests.pages.BasePage;
 import uiTests.steps.TestContext;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
 public class HotelHomePage extends BasePage {
 
 
@@ -12,10 +16,13 @@ public class HotelHomePage extends BasePage {
     private final By hotelLocationLocator = By.id("hotel_location");
     private final By hotelNameLocator = By.cssSelector("i.icon-angle-down");
     private final By hotelNameSelectionLocator = By.cssSelector("li.hotel_name");
+    private final By hotelSearchNowLocator = By.id("search_room_submit");
     private final By hotelNameSelectionLocator(String hotelName){
         return By.xpath("//li[contains(@class,'hotel_name') and text()='" + hotelName + "']");
     }
 
+    private final By hotelCheckInDateLocator = By.id("check_in_time");
+    private final By hotelCheckOutDateLocator = By.id("check_out_time");
 
     public HotelHomePage(TestContext context) {
         super(context);
@@ -41,5 +48,21 @@ public class HotelHomePage extends BasePage {
 
     public void clickSignInLink() {
         this.clickWebElement(singInLinkLocator);
+    }
+
+
+
+    public void enterCheckInAndCheckOutDate () {
+        DateFormat df = new SimpleDateFormat("dd-MM-yyyy");
+        Date dt = new Date();
+        String dataIn = df.format(dt);
+        String dataOut = df.format(new Date(dt.getTime() + (5 * 1000 * 60 * 60 * 24)));
+        sendKeysToWebElement(hotelCheckInDateLocator,dataIn);
+        sendKeysToWebElement(hotelCheckOutDateLocator,dataOut);
+
+    }
+
+    public void clickSearchNow () {
+        clickWebElement(hotelSearchNowLocator);
     }
 }

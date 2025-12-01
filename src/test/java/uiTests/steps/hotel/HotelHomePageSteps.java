@@ -36,6 +36,12 @@ public class HotelHomePageSteps {
 
     // ***************** When steps ***************** //
 
+    @When ("The user enters checkIn and checkOut dates")
+    public void theUserEntersCheckInAndCheckOutDates() {
+        context.pm.getHotelHomePage().enterCheckInAndCheckOutDate();
+    }
+
+
     @When ("The user enters hotel location {string} and hotel name {string}")
     public void theUserEntersHotelLocation(String hotelLocation, String hotelName) {
         context.pm.getHotelHomePage().enterHotelLocationAndHotelName(hotelLocation, hotelName);
@@ -45,6 +51,13 @@ public class HotelHomePageSteps {
     public void theUserClicksSignInButton() {
         context.pm.getHotelHomePage().clickSignInLink();
     }
+
+
+    @When("The user clicks search for hotel")
+    public void TheUserClicksSearchForHotel() {
+        context.pm.getHotelHomePage().clickSearchNow();
+    }
+
 
     // ***************** Then steps ***************** //
 
