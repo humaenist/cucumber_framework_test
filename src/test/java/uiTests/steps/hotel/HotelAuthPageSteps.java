@@ -14,6 +14,9 @@ public class HotelAuthPageSteps {
 
     // ***************** Given steps ***************** //
 
+    @Given("The user entered his email and password")
+    public void theUserEnteredHisEmailAndPassword() { context.pm.getHotelAuthPage().signIn(); }
+
 
     // ***************** When steps ***************** //
 

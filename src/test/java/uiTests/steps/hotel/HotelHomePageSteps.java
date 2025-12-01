@@ -20,6 +20,12 @@ public class HotelHomePageSteps {
         context.pm.getHotelHomePage().loadHomePage();
     }
 
+    @Given("The user clicked Sign in button")
+    public void theUserClickedSignInButton() {
+        // context.pm.getHotelHomePage().clickSignInLink();
+        this.theUserClicksSignInButton();
+    }
+
     // ***************** When steps ***************** //
 
     @When("The user clicks Sign in button")
