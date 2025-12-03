@@ -2,6 +2,7 @@ package uiTests.pages;
 
 import org.apache.maven.surefire.shared.io.FileUtils;
 import org.openqa.selenium.*;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import uiTests.steps.TestContext;
@@ -35,6 +36,17 @@ public class BasePage {
             throw new Error("Element click failed ...");
         }
     }
+
+    protected void clickWebElementAction(By locator) {
+        try {
+            WebElement webElement = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+            Actions action = new Actions(driver);
+            action.moveToElement(webElement).click().perform();
+        } catch (WebDriverException e) {
+            throw new Error("Element click failed ...");
+        }
+    }
+
 
     protected void sendKeysToWebElement(By locator, String text) {
         try {
