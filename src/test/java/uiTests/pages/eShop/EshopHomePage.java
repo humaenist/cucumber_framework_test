@@ -6,7 +6,7 @@ import uiTests.steps.TestContext;
 
 public class EshopHomePage extends BasePage {
 
-    private final By singInLinkLocator = By.linkText("Log in to your customer account");
+    private final By singInLinkLocator = By.xpath("//span[text()='Sign in']");
     private final By NoAccountLinkLocator = By.linkText("No account? Create one here");
 
     public EshopHomePage(TestContext context){super(context);}
@@ -18,9 +18,5 @@ public class EshopHomePage extends BasePage {
 
     public void clickSignInLink() {
         this.clickWebElement(singInLinkLocator);
-    }
-
-    public void clickNoAccountLink() {
-        this.clickWebElement(NoAccountLinkLocator);
     }
 }

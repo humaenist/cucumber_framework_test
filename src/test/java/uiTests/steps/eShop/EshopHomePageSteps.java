@@ -25,10 +25,6 @@ public class EshopHomePageSteps {
         context.pm.getEshopHomePage().clickSignInLink();
     }
 
-    @When("The user clicks on No account Create one here")
-    public void theUserClicksOnNoAccountLink(){
-        context.pm.getEshopHomePage().clickNoAccountLink();
-    }
 
     // **************************** Then Steps ************************** //
 }
