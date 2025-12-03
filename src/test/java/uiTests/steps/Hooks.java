@@ -8,6 +8,8 @@ import org.openqa.selenium.OutputType;
 import org.openqa.selenium.Point;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.remote.RemoteWebDriver;
 import uiTests.pages.BasePage;
 import uiTests.pages.PageManager;
 
@@ -15,6 +17,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URI;
 import java.nio.file.StandardCopyOption;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -33,12 +36,30 @@ public class Hooks {
     @Before
     public void before() {
         this.loadConfigFile();
-        context.driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+
+        if (IsRunningInGithub() || context.configProperties.getProperty("isHeadless").equals("true")) {
+            options.addArguments("--disable-dev-shm-usage");  // Overcomes limited resource problems
+            options.addArguments("--no-sandbox");  // Required in Docker containers
+            options.addArguments("--headless=new");
+            context.driver = new ChromeDriver(options);
+        } else {
+            context.driver = new ChromeDriver();
+        }
         context.pm = new PageManager(context);
         ;
         openOnSecondScreen_ForLecturerDemoOnly();
 
+    }
 
+    private boolean IsRunningInGithub() {
+        boolean inGithub = false;
+        File file = new File(System.getProperty("user.dir") + File.separator + "runInGithub.txt");
+        if (file.exists()) {
+            context.configProperties.setProperty("isHeadless", "true");
+            inGithub = true;
+        }
+        return inGithub;
     }
 
     @After
@@ -77,6 +98,7 @@ public class Hooks {
             context.driver.manage().window().setPosition(point);
         }
     }
+
     private void waitBeforeClosing_ForLecturerDemoOnly() {
         if (IsOnLecturerPc()) {
             try {
@@ -95,4 +117,5 @@ public class Hooks {
         }
         return inLecturerPc;
     }
+
 }
