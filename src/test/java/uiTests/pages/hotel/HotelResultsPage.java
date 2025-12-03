@@ -1,6 +1,7 @@
 package uiTests.pages.hotel;
 
 import org.junit.jupiter.api.Assertions;
+import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import uiTests.pages.BasePage;
 import uiTests.steps.TestContext;
@@ -9,6 +10,12 @@ public class HotelResultsPage extends BasePage {
     public HotelResultsPage(TestContext context) {
         super(context);
     }
+
+
+    private final By bookNowLocator = By.xpath("//span[text()='Book Now']");
+    //private final By proceedToCheckoutLocator = By.xpath("//span[text()='Proceed to checkout']");
+    private final By proceedToCheckoutLocator = By.className("btn btn-default");
+
 
     public void verifyHotelResultsAreDisplayed(){
         try{
@@ -22,6 +29,14 @@ public class HotelResultsPage extends BasePage {
         boolean cond4 = driver.getPageSource().contains("General Rooms");
         // we validate if at least one room is found
         Assertions.assertTrue( cond1 || cond2 || cond3 || cond4 ,"No proper rooms found ...");
+    }
+
+    public void selectBookNowTheFirstHotel() {
+        this.clickWebElement(bookNowLocator);
+    }
+
+    public void proceedToCheckout() {
+        this.clickWebElement(proceedToCheckoutLocator);
     }
 
 }
