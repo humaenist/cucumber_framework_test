@@ -6,8 +6,8 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import uiTests.pages.BasePage;
 import uiTests.steps.TestContext;
 
-public class MyAccountPage extends BasePage {
-    public MyAccountPage(TestContext context) {
+public class HotelMyAccountPage extends BasePage {
+    public HotelMyAccountPage(TestContext context) {
         super(context);
     }
 

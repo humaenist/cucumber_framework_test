@@ -2,9 +2,12 @@ package uiTests.pages.hotel;
 
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import uiTests.pages.BasePage;
 import uiTests.steps.TestContext;
+
+import java.util.List;
 
 public class HotelResultsPage extends BasePage {
     public HotelResultsPage(TestContext context) {
@@ -12,9 +15,8 @@ public class HotelResultsPage extends BasePage {
     }
 
 
-    private final By bookNowLocator = By.xpath("//span[text()='Book Now']");
-    //private final By proceedToCheckoutLocator = By.xpath("//span[text()='Proceed to checkout']");
-    private final By proceedToCheckoutLocator = By.className("btn btn-default");
+    private final By bookNowLocator = By.xpath("//span[text()='Book Now']"); // By.xpath("(//span[text()='Book Now'])[1]")
+    private final By proceedToCheckoutLocator = By.xpath("//span[contains(.,'Proceed to checkout')]");
 
 
     public void verifyHotelResultsAreDisplayed(){
@@ -33,6 +35,9 @@ public class HotelResultsPage extends BasePage {
 
     public void selectBookNowTheFirstHotel() {
         this.clickWebElement(bookNowLocator);
+        // List<WebElement> elements = this.findElements(bookNowLocator);
+        // elements.getFirst().click();
+
     }
 
     public void proceedToCheckout() {
