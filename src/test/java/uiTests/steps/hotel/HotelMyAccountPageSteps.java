@@ -1,14 +1,13 @@
 package uiTests.steps.hotel;
 
 import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 import uiTests.steps.TestContext;
 
-public class MyAccountPageSteps {
+public class HotelMyAccountPageSteps {
 
     private final TestContext context;
 
-    public MyAccountPageSteps(TestContext context) {
+    public HotelMyAccountPageSteps(TestContext context) {
         this.context = context;
     }
 
@@ -22,7 +21,7 @@ public class MyAccountPageSteps {
 
     @Then("The user should see the account created")
     public void theUserShouldSeeTheAccountCreated(){
-        context.pm.getMyAccountPage().validateAccountCreation();
+        context.pm.getHotelMyAccountPage().validateAccountCreation();
     }
 
 }
