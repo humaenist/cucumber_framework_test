@@ -11,7 +11,7 @@ public class PageManager {
     private HotelHomePage hotelHomePage;
     private HotelAuthPage hotelAuthPage;
     private HotelAccountPage hotelAccountPage;
-    private MyAccountPage myAccountPage;
+    private HotelMyAccountPage hotelMyAccountPage;
     private HotelResultsPage hotelResultsPage;
 
     private EshopHomePage eShopHomePage;
@@ -32,8 +32,8 @@ public class PageManager {
         return (hotelAccountPage == null) ? hotelAccountPage = new HotelAccountPage(context) : hotelAccountPage;
     }
 
-    public MyAccountPage getMyAccountPage() {
-        return (myAccountPage == null) ? myAccountPage = new MyAccountPage(context) : myAccountPage;
+    public HotelMyAccountPage getHotelMyAccountPage() {
+        return (hotelMyAccountPage == null) ? hotelMyAccountPage = new HotelMyAccountPage(context) : hotelMyAccountPage;
     }
 
     public HotelResultsPage getHotelResultsPage() {
