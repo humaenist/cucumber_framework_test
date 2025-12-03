@@ -1,5 +1,6 @@
 package uiTests.pages;
 
+import uiTests.pages.eShop.EshopHomePage;
 import uiTests.pages.hotel.*;
 import uiTests.steps.TestContext;
 
@@ -12,6 +13,8 @@ public class PageManager {
     private HotelAccountPage hotelAccountPage;
     private MyAccountPage myAccountPage;
     private HotelResultsPage hotelResultsPage;
+
+    private EshopHomePage eShopHomePage;
 
     public PageManager(TestContext context) {
         this.context = context;
@@ -37,4 +40,10 @@ public class PageManager {
         return (hotelResultsPage == null) ? hotelResultsPage = new HotelResultsPage(context) : hotelResultsPage;
     }
 
+
+    //****** Eshop
+
+    public EshopHomePage getEshopHomePage() {
+        return (eShopHomePage == null) ? eShopHomePage = new EshopHomePage(context) : eShopHomePage;
+    }
 }
