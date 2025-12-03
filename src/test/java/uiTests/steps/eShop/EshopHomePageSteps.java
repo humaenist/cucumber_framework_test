@@ -1,6 +1,7 @@
 package uiTests.steps.eShop;
 
 import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import uiTests.steps.TestContext;
 
@@ -27,4 +28,9 @@ public class EshopHomePageSteps {
 
 
     // **************************** Then Steps ************************** //
+
+    @Then("The user is on the home page logged in")
+    public void theUserIsOnTheHomePageLoggedIn(){
+        context.pm.getEshopHomePage().verifyUserIsLoggedIn();
+    }
 }

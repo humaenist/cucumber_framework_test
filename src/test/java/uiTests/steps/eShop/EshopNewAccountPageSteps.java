@@ -22,6 +22,11 @@ public class EshopNewAccountPageSteps {
         context.pm.getEshopNewAccountPage().fillInForm();
     }
 
+    @When("The user press Save")
+    public void theUserPressSave () {
+        context.pm.getEshopNewAccountPage().pressSaveButton();
+    }
+
 
     // **************************** Then Steps ************************** //
 }
