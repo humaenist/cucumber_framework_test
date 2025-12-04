@@ -5,6 +5,7 @@ import uiTests.pages.eShop.EshopLoginPage;
 import uiTests.pages.eShop.EshopNewAccountPage;
 import uiTests.pages.hotel.*;
 import uiTests.steps.TestContext;
+import uiTests.steps.hotel.HotelOrderPageSteps;
 
 public class PageManager {
 
@@ -15,6 +16,9 @@ public class PageManager {
     private HotelAccountPage hotelAccountPage;
     private HotelMyAccountPage hotelMyAccountPage;
     private HotelResultsPage hotelResultsPage;
+    private HotelOrderPage hotelOrderPage;
+    private HotelOrderSummaryPage hotelOrderSummaryPage;
+    private HotelOrderConfirmationPage hotelOrderConfirmationPage;
 
     private EshopHomePage eShopHomePage;
     private EshopLoginPage eShopLoginPage;
@@ -42,6 +46,18 @@ public class PageManager {
 
     public HotelResultsPage getHotelResultsPage() {
         return (hotelResultsPage == null) ? hotelResultsPage = new HotelResultsPage(context) : hotelResultsPage;
+    }
+
+    public HotelOrderPage getHotelOrderPage() {
+        return (hotelOrderPage == null) ? hotelOrderPage = new HotelOrderPage(context) : hotelOrderPage;
+    }
+
+    public HotelOrderSummaryPage getHotelOrderSummaryPage() {
+        return (hotelOrderSummaryPage == null) ? hotelOrderSummaryPage = new HotelOrderSummaryPage(context) : hotelOrderSummaryPage;
+    }
+
+    public HotelOrderConfirmationPage getHotelOrderConfirmationPage() {
+        return (hotelOrderConfirmationPage == null) ? hotelOrderConfirmationPage = new HotelOrderConfirmationPage(context) : hotelOrderConfirmationPage;
     }
 
 
