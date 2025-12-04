@@ -15,6 +15,7 @@ public class PageManager {
     private HotelAccountPage hotelAccountPage;
     private HotelMyAccountPage hotelMyAccountPage;
     private HotelResultsPage hotelResultsPage;
+    private HotelAddressPage hotelAddressPage;
 
     private EshopHomePage eShopHomePage;
     private EshopLoginPage eShopLoginPage;
@@ -42,6 +43,10 @@ public class PageManager {
 
     public HotelResultsPage getHotelResultsPage() {
         return (hotelResultsPage == null) ? hotelResultsPage = new HotelResultsPage(context) : hotelResultsPage;
+    }
+
+    public HotelAddressPage getHotelAddressPage() {
+        return (hotelAddressPage == null) ? hotelAddressPage = new HotelAddressPage(context) : hotelAddressPage;
     }
 
 

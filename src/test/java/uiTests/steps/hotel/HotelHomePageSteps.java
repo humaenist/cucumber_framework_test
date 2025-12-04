@@ -34,6 +34,17 @@ public class HotelHomePageSteps {
         this.theUserClicksSignInButton();
     }
 
+    @Given("The user logged out the hotel system")
+    public void theUserLoggedOutTheHotelSystem() {
+        context.pm.getHotelHomePage().logOutUser();
+    }
+
+    @Given("The user logged in the hotel system")
+    public void theUserLoggedInTheHotelSystem() {
+        context.pm.getHotelHomePage().clickSignInLink();
+        context.pm.getHotelAuthPage().loginUserInSystem();
+    }
+
     // ***************** When steps ***************** //
 
     @When ("The user enters checkIn and checkOut dates")

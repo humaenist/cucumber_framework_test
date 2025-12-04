@@ -24,6 +24,10 @@ public class HotelHomePage extends BasePage {
     private final By hotelCheckInDateLocator = By.id("check_in_time");
     private final By hotelCheckOutDateLocator = By.id("check_out_time");
 
+    private final By accountLinkLocator = By.id("user_info_acc");
+    private final By logoutOptionLocator = By.xpath("//a[text()='Logout']");
+
+
     public HotelHomePage(TestContext context) {
         super(context);
     }
@@ -65,4 +69,10 @@ public class HotelHomePage extends BasePage {
     public void clickSearchNow () {
         clickWebElement(hotelSearchNowLocator);
     }
+
+    public void logOutUser(){
+        this.clickWebElement(accountLinkLocator);
+        this.clickWebElement(logoutOptionLocator);
+    }
+
 }
