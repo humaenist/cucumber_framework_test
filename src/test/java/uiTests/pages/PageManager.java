@@ -59,6 +59,8 @@ public class PageManager {
 
     public HotelOrderConfirmationPage getHotelOrderConfirmationPage() {
         return (hotelOrderConfirmationPage == null) ? hotelOrderConfirmationPage = new HotelOrderConfirmationPage(context) : hotelOrderConfirmationPage;
+    }
+
     public HotelAddressPage getHotelAddressPage() {
         return (hotelAddressPage == null) ? hotelAddressPage = new HotelAddressPage(context) : hotelAddressPage;
     }
@@ -74,7 +76,7 @@ public class PageManager {
         return (eShopLoginPage == null) ? eShopLoginPage = new EshopLoginPage(context) : eShopLoginPage;
     }
 
-    public EshopNewAccountPage  getEshopNewAccountPage() {
+    public EshopNewAccountPage getEshopNewAccountPage() {
         return (eShopNewAccountPage == null) ? eShopNewAccountPage = new EshopNewAccountPage(context) : eShopNewAccountPage;
     }
 }
