@@ -12,6 +12,8 @@ public class HotelMyAccountPage extends BasePage {
     }
 
     private final By alertMessageLocator = By.xpath("//p[contains(.,'Your account has been created.')]");
+    private final By myAddressLinkLocator = By.xpath("//span[text()='My addresses']");
+    private final By addNewAddressLinkLocator = By.xpath("//a[@title='Add an address']");
 
     // ******************  Methods section
 
@@ -22,4 +24,13 @@ public class HotelMyAccountPage extends BasePage {
             Assertions.fail("User has not been created.");
         }
     }
+
+    public void clickMyAddressLink() {
+        this.clickWebElement(myAddressLinkLocator);
+    }
+
+    public void clickAddNewAddressLink() {
+        this.clickWebElement(addNewAddressLinkLocator);
+    }
+
 }

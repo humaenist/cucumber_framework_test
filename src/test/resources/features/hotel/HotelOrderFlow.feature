@@ -11,7 +11,7 @@
      And The user clicks search for hotel
     Then The user should see found hotel offers
 
-
+  @regression
   Scenario: Existing user books the selected hotel
     Given The user loaded the hotel main page
       And The user clicked Sign in button

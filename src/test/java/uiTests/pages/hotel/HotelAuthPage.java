@@ -31,4 +31,11 @@ public class HotelAuthPage extends BasePage {
         this.sendKeysToWebElement(passwordRegisteredLocator, context.configProperties.getProperty("hotelUserPassword"));
         this.clickWebElement(submitSignInButtonLocator);
     }
+
+    public void loginUserInSystem(){
+        this.sendKeysToWebElement(emailRegisteredLocator, context.email);
+        this.sendKeysToWebElement(passwordRegisteredLocator, context.password);
+        this.clickWebElement(submitSignInButtonLocator);
+    }
+
 }
