@@ -24,7 +24,6 @@ public class EshopHomePage extends BasePage {
     }
 
     public void loadHomePage() {
-        showOnSecondScreen();
         driver.manage().window().maximize();
         driver.get(context.configProperties.getProperty("eShopUrl"));
     }

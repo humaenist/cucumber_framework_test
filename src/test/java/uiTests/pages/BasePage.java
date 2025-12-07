@@ -27,21 +27,6 @@ public class BasePage {
         this.wait = new WebDriverWait(this.driver, java.time.Duration.ofSeconds(30));
     }
 
-    public void showOnSecondScreen() {
-        if (context.configProperties.getProperty("showOnSecondScreen").equals("true")) {
-            Point point = new Point(-2000, 0);
-            driver.manage().window().setPosition(point);
-        }
-    }
-
-    protected void ThreadSleep(int time) {
-        try {
-            Thread.sleep(time);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
     protected void clickWebElement(By locator) {
         try {
             WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
@@ -110,5 +95,12 @@ public class BasePage {
         }
     }
 
+    protected void ThreadSleep(int time) {
+        try {
+            Thread.sleep(time);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
 }
