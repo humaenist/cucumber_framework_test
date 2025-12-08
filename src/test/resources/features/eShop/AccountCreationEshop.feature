@@ -13,10 +13,11 @@ Feature: Eshop Tests - Account Creation
   Scenario Outline: Create account for multiple users
     Given The user loaded the eshop main page
     When The user clicks Sign in button in eshop
-    And The user selects Create an account in eshop
-    And The user fills in the registration form with first name "<firstName>" and surname "<surname>" in eshop
-    And The user press save in eshop
+      And The user selects Create an account in eshop
+      And The user fills in the registration form with first name "<firstName>" and surname "<surname>" in eshop
+      And The user press save in eshop
     Then The user should see the account logged in on eshop home page
+
     Examples:
       | firstName | surname |
       | TestA     | UserA   |
