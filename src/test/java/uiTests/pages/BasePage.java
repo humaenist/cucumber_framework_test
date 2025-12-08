@@ -27,7 +27,6 @@ public class BasePage {
         this.wait = new WebDriverWait(this.driver, java.time.Duration.ofSeconds(30));
     }
 
-
     protected void clickWebElement(By locator) {
         try {
             WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
@@ -96,5 +95,12 @@ public class BasePage {
         }
     }
 
+    protected void ThreadSleep(int time) {
+        try {
+            Thread.sleep(time);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
 }

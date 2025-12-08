@@ -1,11 +1,8 @@
 package uiTests.pages;
 
-import uiTests.pages.eShop.EshopHomePage;
-import uiTests.pages.eShop.EshopLoginPage;
-import uiTests.pages.eShop.EshopNewAccountPage;
+import uiTests.pages.eShop.*;
 import uiTests.pages.hotel.*;
 import uiTests.steps.TestContext;
-import uiTests.steps.hotel.HotelOrderPageSteps;
 
 public class PageManager {
 
@@ -24,6 +21,11 @@ public class PageManager {
     private EshopHomePage eShopHomePage;
     private EshopLoginPage eShopLoginPage;
     private EshopNewAccountPage eShopNewAccountPage;
+    private EShopMyAccountPage eShopMyAccountPage;
+    private EShopOrderHistoryPage eShopOrderHistoryPage;
+    private EShopOrderPage eShopOrderPage;
+    private EShopProductPage eShopProductPage;
+    private EShopShoppingCartPage eShopShoppingCartPage;
 
     public PageManager(TestContext context) {
         this.context = context;
@@ -78,5 +80,25 @@ public class PageManager {
 
     public EshopNewAccountPage getEshopNewAccountPage() {
         return (eShopNewAccountPage == null) ? eShopNewAccountPage = new EshopNewAccountPage(context) : eShopNewAccountPage;
+    }
+
+    public EShopMyAccountPage getEShopMyAccountPage() {
+        return (eShopMyAccountPage == null) ? eShopMyAccountPage = new EShopMyAccountPage(context) : eShopMyAccountPage;
+    }
+
+    public EShopOrderHistoryPage getEShopOrderHistoryPage() {
+        return (eShopOrderHistoryPage == null) ? eShopOrderHistoryPage = new EShopOrderHistoryPage(context) : eShopOrderHistoryPage;
+    }
+
+    public EShopOrderPage getEShopOrderPage() {
+        return (eShopOrderPage == null) ? eShopOrderPage = new EShopOrderPage(context) : eShopOrderPage;
+    }
+
+    public EShopProductPage getEShopProductPage() {
+        return (eShopProductPage == null) ? eShopProductPage = new EShopProductPage(context) : eShopProductPage;
+    }
+
+    public EShopShoppingCartPage getEShopShoppingCartPage() {
+        return (eShopShoppingCartPage == null) ? eShopShoppingCartPage = new EShopShoppingCartPage(context) : eShopShoppingCartPage;
     }
 }

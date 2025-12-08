@@ -5,6 +5,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import uiTests.steps.TestContext;
 
+import java.net.MalformedURLException;
+
 public class HotelHomePageSteps {
 
     private final TestContext context;
@@ -23,7 +25,7 @@ public class HotelHomePageSteps {
     }
 
     @Given("The user loaded the hotel main page")
-    public void theUserLoadedTheHotelMainPage() {
+    public void theUserLoadedTheHotelMainPage(){
         context.pm.getHotelHomePage().loadHomePage();
 
     }

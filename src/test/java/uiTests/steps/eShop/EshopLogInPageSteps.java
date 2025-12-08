@@ -22,5 +22,20 @@ public class EshopLogInPageSteps {
         context.pm.getEshopLoginPage().clickNoAccountLink();
     }
 
+    @When("^The user selects Create an account in eshop$")
+    public void theUserSelectsCreateAnAccount() {
+        context.pm.getEshopLoginPage().clickCreateAccount();
+    }
+
+    @When("^The user fills in the registration form with first name \"(.*)\" and surname \"(.*)\" in eshop$")
+    public void theUserFillsInRegistrationWithFirstNameAndSurnameInEshop(String firstName, String surname){
+        context.pm.getEshopLoginPage().createNewConsumerDetails(firstName, surname);
+    }
+
+    @When("^The user press save in eshop$")
+    public void theUserPressSaveInEshop(){
+        context.pm.getEshopLoginPage().pressSave();
+    }
+
 // **************************** Then Steps ************************** //
 }
